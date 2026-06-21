@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie student</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #20242a;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px 40px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      color: #1f4e79;
+    }
+    code {
+      background: #f4f6f8;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+    .ok {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #e8f5e9;
+      border-left: 4px solid #2e7d32;
+    }
+  </style>
+  <script>
+    var d = new Date();
+    d.setDate(d.getDate() + 2);
+    document.cookie = "student=svetlov; expires=" + d.toUTCString() + "; path=/; SameSite=Lax";
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Cookie has been set</h1>
+    <p><strong>Name:</strong> student</p>
+    <p><strong>Value:</strong> svetlov</p>
+    <p><strong>Expires:</strong> 2 days</p>
+    <p><strong>Cookie string:</strong> <code id="cookie"></code></p>
+    <div class="ok">Cookie с именем <strong>student</strong> и значением <strong>svetlov</strong> установлена браузером.</div>
+  </main>
+  <script>
+    document.getElementById("cookie").textContent = document.cookie;
+  </script>
+</body>
+</html>
